@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "langchain-groundsocial"
+version = "0.1.0"
+description = "LangChain tools for Groundsocial: public posts, comments, profiles and search from 80+ platforms."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Shivansh Mehendiratta", email = "hello@groundsocial.dev" }]
+keywords = ["langchain", "groundsocial", "tools", "agents", "reddit", "twitter", "youtube", "tiktok", "social media"]
+dependencies = ["langchain-core>=0.3.15,<2", "groundsocial>=0.1.0,<1"]
+
+[project.optional-dependencies]
+test = ["pytest>=7", "pytest-asyncio>=0.21", "langchain-tests>=0.3.5"]
+
+[project.urls]
+Homepage = "https://groundsocial.dev"
+Documentation = "https://github.com/shivanshmehendiratta/groundsocial-langchain#readme"
+Source = "https://github.com/shivanshmehendiratta/groundsocial-langchain"
+
+[tool.hatch.build.targets.wheel]
+packages = ["langchain_groundsocial"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
